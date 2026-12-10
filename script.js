@@ -1,139 +1,123 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  query,
+  orderBy,
+  limit,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// MyHost.uz — asosiy JavaScript
+// 1) SHU YERGA o'zingizning Firebase configingizni qo'ying
+const firebaseConfig = {
+  apiKey: "AIzaSyCYaB_PypFU4Y8MYQgKKXZjjHYchqVF2pw",
+  authDomain: "myhost-uz.firebaseapp.com",
+  projectId: "myhost-uz",
+  storageBucket: "myhost-uz.firebasestorage.app",
+  messagingSenderId: "831954267396",
+  appId: "1:831954267396:web:6edcc2145f129b87153451"
+};
 
-const API_URL = "/.netlify/functions/api";
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const feedbackCol = collection(db, "feedback");
 
-// Mobil menyu
+// Menyu tugmasi
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
-
 if (menuToggle && nav) {
-  menuToggle.addEventListener("click", () => {
-    nav.classList.toggle("open");
-  });
-
-  nav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-    });
-  });
+  menuToggle.addEventListener("click", () => nav.classList.toggle("open"));
+  nav.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => nav.classList.remove("open"))
+  );
 }
 
-// Xabarlarni xavfsiz ko'rsatish
-function createFeedbackElement(item) {
-  const card = document.createElement("article");
-  card.className = "feedback-item";
+// Forma
+const form = document.getElementById("feedbackForm");
+const nameInput = document.getElementById("userName");
+const messageInput = document.getElementById("userMessage");
+const sendButton = document.getElementById("sendButton");
+const statusEl = document.getElementById("formStatus");
+const listEl = document.getElementById("feedbackList");
 
-  const name = document.createElement("strong");
-  name.textContent = item.user_name;
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-  const message = document.createElement("p");
-  message.textContent = item.message;
+  const name = nameInput.value.trim();
+  const message = messageInput.value.trim();
+  if (!name || !message) return;
 
-  const date = document.createElement("time");
-
-  if (item.created_at) {
-    const parsedDate = new Date(item.created_at);
-    date.textContent = Number.isNaN(parsedDate.getTime())
-      ? ""
-      : parsedDate.toLocaleString("uz-UZ");
-  }
-
-  card.append(name, message, date);
-  return card;
-}
-
-// Saqlangan fikrlarni yuklash
-async function loadFeedback() {
-  const list = document.getElementById("feedbackList");
-  if (!list) return;
-
-  list.textContent = "Fikrlar yuklanmoqda...";
+  sendButton.disabled = true;
+  statusEl.textContent = "Yuborilmoqda...";
 
   try {
-    const response = await fetch(API_URL);
-    if (!response.ok) throw new Error("Fikrlarni yuklab bo'lmadi");
-
-    const result = await response.json();
-
-    list.replaceChildren();
-
-    if (!result.success || !Array.isArray(result.feedback)) {
-      throw new Error("Server javobi noto'g'ri");
-    }
-
-    if (result.feedback.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "no-feedback";
-      empty.textContent = "Hozircha fikrlar yo'q. Birinchi bo'lib fikr yozing!";
-      list.appendChild(empty);
-      return;
-    }
-
-    result.feedback.forEach(item => {
-      list.appendChild(createFeedbackElement(item));
+    await addDoc(feedbackCol, {
+      name: name.slice(0, 100),
+      message: message.slice(0, 2000),
+      createdAt: serverTimestamp()
     });
-
-  } catch (error) {
-    list.textContent = "Fikrlarni yuklashda xatolik. Keyinroq urinib ko'ring.";
-    console.error(error);
+    form.reset();
+    statusEl.textContent = "Rahmat! Fikringiz saqlandi ✅";
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = "Xatolik yuz berdi. Keyinroq urinib ko'ring.";
+  } finally {
+    sendButton.disabled = false;
   }
-}
+});
 
-// Yangi fikr yuborish
-const feedbackForm = document.getElementById("feedbackForm");
+// Fikrlar ro'yxati (real vaqtda yangilanadi)
+const q = query(feedbackCol, orderBy("createdAt", "desc"), limit(100));
 
-if (feedbackForm) {
-  feedbackForm.addEventListener("submit", async event => {
-    event.preventDefault();
+onSnapshot(
+  q,
+  (snapshot) => {
+    listEl.innerHTML = "";
 
-    const nameInput = document.getElementById("userName");
-    const messageInput = document.getElementById("userMessage");
-    const sendButton = document.getElementById("sendButton");
-    const status = document.getElementById("formStatus");
-
-    const user_name = nameInput.value.trim();
-    const message = messageInput.value.trim();
-
-    if (!user_name || !message) {
-      status.textContent = "Iltimos, barcha maydonlarni to'ldiring.";
+    if (snapshot.empty) {
+      const p = document.createElement("p");
+      p.className = "loading";
+      p.textContent = "Hozircha fikrlar yo'q. Birinchi bo'ling!";
+      listEl.appendChild(p);
       return;
     }
 
-    sendButton.disabled = true;
-    sendButton.textContent = "Yuborilmoqda...";
-    status.textContent = "";
+    snapshot.forEach((doc) => {
+      const data = doc.data();
 
-    try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ user_name, message })
-      });
+      const item = document.createElement("div");
+      item.className = "feedback-item";
+      item.style.cssText =
+        "padding:12px 14px;margin:10px 0;border-radius:12px;background:rgba(255,255,255,0.06);";
 
-      const result = await response.json();
+      const nameEl = document.createElement("strong");
+      nameEl.textContent = data.name || "Noma'lum";
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Xabar yuborilmadi");
+      const msgEl = document.createElement("p");
+      msgEl.style.margin = "6px 0 0";
+      msgEl.textContent = data.message || "";
+
+      item.appendChild(nameEl);
+      item.appendChild(msgEl);
+
+      if (data.createdAt && data.createdAt.toDate) {
+        const dateEl = document.createElement("small");
+        dateEl.style.opacity = "0.6";
+        dateEl.textContent = data.createdAt.toDate().toLocaleString("uz-UZ");
+        item.appendChild(dateEl);
       }
 
-      status.textContent = "Fikringiz muvaffaqiyatli saqlandi! 💗";
-      feedbackForm.reset();
-
-      await loadFeedback();
-
-    } catch (error) {
-      status.textContent = error.message || "Xatolik yuz berdi.";
-      console.error(error);
-    } finally {
-      sendButton.disabled = false;
-      sendButton.textContent = "Taklifni yuborish →";
-    }
-  });
-}
-
-// Sahifa ochilganda fikrlarni ko'rsatish
-loadFeedback();
-
+      listEl.appendChild(item);
+    });
+  },
+  (err) => {
+    console.error(err);
+    listEl.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "loading";
+    p.textContent = "Fikrlarni yuklab bo'lmadi.";
+    listEl.appendChild(p);
+  }
+);
