@@ -1,3 +1,4 @@
+/* Muallif: Akramova Sevinch att */
 :root {
   --bg-main: #060913;
   --bg-elevated: #0c1222;
@@ -540,7 +541,10 @@ a {
   }
 
   .author {
-    display: none;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+    order: 3;
   }
 
   .menu-toggle {
@@ -553,6 +557,7 @@ a {
     flex-direction: column;
     align-items: stretch;
     padding-top: 8px;
+    order: 4;
   }
 
   .nav.open {
