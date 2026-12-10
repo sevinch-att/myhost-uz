@@ -1,1 +1,488 @@
 
+/* =================================
+   MYHOST.UZ
+   Muallif: Sevinch Akramova
+   ================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b1220;
+  color: #f5f7ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* YUQORI MENYU */
+
+.header {
+  min-height: 95px;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #101a2b;
+  border-bottom: 1px solid #26344a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.blue {
+  color: #48a8ff;
+}
+
+/* PUSHTI NEON ISM */
+
+.author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.author-label {
+  color: #ff9bd1;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.author-name {
+  color: #ff69b4;
+  font-size: 21px;
+  font-weight: bold;
+  text-shadow:
+    0 0 5px #ff69b4,
+    0 0 12px #ff1493,
+    0 0 25px #ff1493;
+  animation: pinkGlow 2s infinite alternate;
+}
+
+@keyframes pinkGlow {
+  from {
+    text-shadow: 0 0 5px #ff69b4;
+  }
+  to {
+    text-shadow:
+      0 0 10px #ff1493,
+      0 0 25px #ff1493,
+      0 0 40px #ff69b4;
+  }
+}
+
+/* MENYU */
+
+.nav {
+  display: flex;
+  gap: 18px;
+}
+
+.nav a {
+  color: #dce7f7;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav a:hover {
+  color: #48a8ff;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* BOSH SAHIFA */
+
+.hero {
+  min-height: 510px;
+  padding: 100px 20px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      #173b69 0%,
+      #0b1220 65%
+    );
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #315b8b;
+  background: #142a45;
+  color: #8dc8ff;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 62px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #48a8ff;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #b7c6da;
+  font-size: 17px;
+}
+
+.primary-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 26px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #1677f8, #2865db);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #1677f855;
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.hero-note {
+  color: #8297b3;
+  margin-top: 25px;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+/* BO'LIMLAR */
+
+.section {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  color: #48a8ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: #9eafc6;
+}
+
+/* XIZMATLAR */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  padding: 28px;
+  border: 1px solid #293c56;
+  border-radius: 15px;
+  background: #151f32;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: #48a8ff;
+}
+
+.feature-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  color: #65b5ff;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #aabbd1;
+  font-size: 14px;
+}
+
+/* LOYIHALAR */
+
+.projects {
+  background: #0e1828;
+}
+
+.empty-projects {
+  text-align: center;
+  padding: 45px 20px;
+  border: 1px dashed #38506d;
+  border-radius: 15px;
+  background: #151f32;
+}
+
+.empty-icon {
+  font-size: 45px;
+}
+
+.empty-projects h3 {
+  margin: 10px;
+}
+
+.empty-projects p {
+  color: #aabbd1;
+}
+
+/* TAKLIFLAR */
+
+.feedback-section {
+  background:
+    radial-gradient(
+      ellipse at 100% 50%,
+      #192e4b,
+      #0b1220 65%
+    );
+}
+
+.feedback-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.feedback-form,
+.feedback-list {
+  background: #151f32;
+  border: 1px solid #2c405b;
+  border-radius: 15px;
+  padding: 28px;
+}
+
+.feedback-form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  color: #dbe9fa;
+  font-size: 14px;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #354a67;
+  border-radius: 8px;
+  background: #0e192b;
+  color: white;
+  outline: none;
+  font: inherit;
+  resize: vertical;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  border-color: #48a8ff;
+}
+
+.feedback-form .primary-btn {
+  width: 100%;
+}
+
+.form-status {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #8dc8ff;
+}
+
+.feedback-list h3 {
+  margin-bottom: 5px;
+}
+
+.list-description {
+  color: #91a5bf;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.feedback-item {
+  padding: 16px;
+  background: #0e192b;
+  border: 1px solid #2b3e59;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.feedback-item strong {
+  color: #ff8ac5;
+}
+
+.feedback-item p {
+  color: #d0dbea;
+  margin-top: 7px;
+  white-space: pre-wrap;
+}
+
+.feedback-item time {
+  display: block;
+  color: #8295ad;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+.loading,
+.no-feedback {
+  color: #91a5bf;
+  padding: 15px 0;
+}
+
+/* PASTKI QISM */
+
+.footer {
+  padding: 40px 20px;
+  text-align: center;
+  background: #101a2b;
+  border-top: 1px solid #293c56;
+  color: #9eb0c8;
+}
+
+.footer-logo {
+  color: #48a8ff;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.footer-author {
+  color: #ff69b4;
+  margin: 10px;
+}
+
+.copyright {
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+/* TELEFON VA PLANSHEТ */
+
+@media (max-width: 950px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 650px) {
+  .header {
+    padding: 15px 5%;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .author {
+    order: 3;
+    width: 100%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    order: 4;
+    padding: 15px;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 75px 18px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .section {
+    padding: 60px 5%;
+  }
+
+  .section-heading h2 {
+    font-size: 26px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback-form,
+  .feedback-list {
+    padding: 20px;
+  }
+}
+
