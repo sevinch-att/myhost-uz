@@ -1,1 +1,150 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="MyHost.uz — o'zbekcha hosting platformasi">
+  <title>MyHost.uz | Sevinch Akramova</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#bosh" class="brand">
+    ☁ MyHost<span class="blue">.uz</span>
+  </a>
+
+  <div class="author">
+    <span class="author-label">ASOSCHI VA LOYIHA MUALLIFI</span>
+    <span class="author-name">Sevinch Akramova</span>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Menyu">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="#bosh">Bosh sahifa</a>
+    <a href="#xizmatlar">Xizmatlar</a>
+    <a href="#loyihalar">Loyihalar</a>
+    <a href="#taklif">Talab va takliflar</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="bosh">
+  <div class="hero-badge">🇺🇿 O'zbekistonning o'zbekcha hosting platformasi</div>
+  <h1>Saytingizni <span>internetga</span><br>joylang!</h1>
+  <p>O'z loyihangizni yarating, internetga joylang va butun dunyo bilan ulashing. Barchasi bitta platformada!</p>
+  <a href="#xizmatlar" class="primary-btn">Boshlash →</a>
+  <div class="hero-note">Oddiy. Qulay. Zamonaviy.</div>
+</section>
+
+<section class="section" id="xizmatlar">
+  <div class="section-heading">
+    <span class="eyebrow">IMKONIYATLAR</span>
+    <h2>Bizning xizmatlarimiz</h2>
+    <p>Loyihalaringiz uchun kerakli imkoniyatlar.</p>
+  </div>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon">☁️</div>
+      <h3>Oson yuklash</h3>
+      <p>Sayt fayllaringizni platformaga yuklash.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🚀</div>
+      <h3>Tez ishga tushirish</h3>
+      <p>Loyihangizni internetda namoyish etish.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>Ommaviy loyihalar</h3>
+      <p>Loyihalaringizni boshqalar bilan ulashing.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <h3>Xavfsizlik</h3>
+      <p>Ma'lumotlaringizni himoyalash.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section projects" id="loyihalar">
+  <div class="section-heading">
+    <span class="eyebrow">IJODKORLAR UCHUN</span>
+    <h2>Ommaviy loyihalar</h2>
+    <p>Foydalanuvchilar loyihalari shu yerda ko'rsatiladi.</p>
+  </div>
+
+  <div class="empty-projects">
+    <div class="empty-icon">📂</div>
+    <h3>Hozircha loyihalar yo'q</h3>
+    <p>Birinchi loyihalar tez orada shu yerda paydo bo'ladi.</p>
+  </div>
+</section>
+
+<section class="section feedback-section" id="taklif">
+  <div class="section-heading">
+    <span class="eyebrow">BIZ BILAN BOG'LANING</span>
+    <h2>Talab va takliflar 💌</h2>
+    <p>Fikringiz biz uchun muhim. Takliflaringizni yozib qoldiring.</p>
+  </div>
+
+  <div class="feedback-layout">
+
+    <form id="feedbackForm" class="feedback-form">
+      <label for="userName">Ismingiz</label>
+      <input
+        id="userName"
+        type="text"
+        maxlength="100"
+        placeholder="Ismingizni kiriting"
+        required
+      >
+
+      <label for="userMessage">Talab yoki taklifingiz</label>
+      <textarea
+        id="userMessage"
+        rows="5"
+        maxlength="2000"
+        placeholder="Fikringizni yozing..."
+        required
+      ></textarea>
+
+      <button type="submit" id="sendButton" class="primary-btn">
+        Taklifni yuborish →
+      </button>
+
+      <p id="formStatus" class="form-status" aria-live="polite"></p>
+    </form>
+
+    <div class="feedback-list">
+      <h3>💬 Foydalanuvchilar fikrlari</h3>
+      <p class="list-description">Barcha e'lon qilingan fikrlar.</p>
+      <div id="feedbackList" aria-live="polite">
+        <p class="loading">Fikrlar yuklanmoqda...</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-logo">MyHost.uz</div>
+  <p>O'zbekiston dasturchilari uchun!</p>
+  <p class="footer-author">Loyiha muallifi: Sevinch Akramova</p>
+  <p class="copyright">© 2026 MyHost.uz. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
