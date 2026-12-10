@@ -1,4 +1,4 @@
-
+// Muallif: Akramova Sevinch att
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, collection, doc, writeBatch, query, orderBy, limit,
@@ -67,26 +67,30 @@ const sendBtn = $("pSend");
 const statusEl = $("pStatus");
 const resultBox = $("pResult");
 
-authorIn.value = store.get("mh_name", "");
-authorIn.addEventListener("input", () => store.set("mh_name", authorIn.value));
+if (authorIn) {
+  authorIn.value = store.get("mh_name", "");
+  authorIn.addEventListener("input", () => store.set("mh_name", authorIn.value));
+}
 
-fileIn.addEventListener("change", () => {
-  const file = fileIn.files[0];
-  if (!file) return;
-  if (file.size > MAX_BYTES) {
-    statusEl.textContent = "Fayl katta (900 KB dan oshmasin).";
-    fileIn.value = "";
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = () => {
-    codeIn.value = String(reader.result || "");
-    if (!titleIn.value.trim()) titleIn.value = file.name.replace(/\.(html?|HTML?)$/, "");
-    statusEl.textContent = "Fayl o'qildi ✅ Endi «Joylash» ni bosing.";
-  };
-  reader.onerror = () => { statusEl.textContent = "Faylni o'qib bo'lmadi."; };
-  reader.readAsText(file);
-});
+if (fileIn && codeIn && statusEl && titleIn) {
+  fileIn.addEventListener("change", () => {
+    const file = fileIn.files[0];
+    if (!file) return;
+    if (file.size > MAX_BYTES) {
+      statusEl.textContent = "Fayl katta (900 KB dan oshmasin).";
+      fileIn.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      codeIn.value = String(reader.result || "");
+      if (!titleIn.value.trim()) titleIn.value = file.name.replace(/\.(html?|HTML?)$/, "");
+      statusEl.textContent = "Fayl o'qildi ✅ Endi «Joylash» ni bosing.";
+    };
+    reader.onerror = () => { statusEl.textContent = "Faylni o'qib bo'lmadi."; };
+    reader.readAsText(file);
+  });
+}
 
 function withTimeout(promise, ms) {
   return Promise.race([
@@ -95,74 +99,81 @@ function withTimeout(promise, ms) {
   ]);
 }
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  resultBox.hidden = true;
+if (form && titleIn && authorIn && codeIn && sendBtn && statusEl && resultBox) {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    resultBox.hidden = true;
 
-  const title = titleIn.value.trim();
-  const author = authorIn.value.trim();
-  const html = codeIn.value;
+    const title = titleIn.value.trim();
+    const author = authorIn.value.trim();
+    const html = codeIn.value;
 
-  if (!title || !author) return;
-  if (!html.trim() || !html.includes("<")) {
-    statusEl.textContent = "HTML fayl tanlang yoki kodni qo'ying.";
-    return;
-  }
-  if (new Blob([html]).size > MAX_BYTES) {
-    statusEl.textContent = "Kod juda katta (900 KB dan oshmasin).";
-    return;
-  }
-  const wait = COOLDOWN - (Date.now() - store.get("mh_last_project", 0));
-  if (wait > 0) {
-    statusEl.textContent = `Iltimos, ${Math.ceil(wait / 1000)} soniyadan keyin yana joylang ⏳`;
-    return;
-  }
+    if (!title || !author) return;
+    if (!html.trim() || !html.includes("<")) {
+      statusEl.textContent = "HTML fayl tanlang yoki kodni qo'ying.";
+      return;
+    }
+    if (new Blob([html]).size > MAX_BYTES) {
+      statusEl.textContent = "Kod juda katta (900 KB dan oshmasin).";
+      return;
+    }
+    const wait = COOLDOWN - (Date.now() - store.get("mh_last_project", 0));
+    if (wait > 0) {
+      statusEl.textContent = `Iltimos, ${Math.ceil(wait / 1000)} soniyadan keyin yana joylang ⏳`;
+      return;
+    }
 
-  sendBtn.disabled = true;
-  sendBtn.textContent = "Joylanmoqda...";
-  statusEl.textContent = "";
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Joylanmoqda...";
+    statusEl.textContent = "";
 
-  try {
-    const metaRef = doc(projectsCol);
-    const fileRef = doc(db, "projectFiles", metaRef.id);
-    const batch = writeBatch(db);
-    batch.set(metaRef, {
-      title: title.slice(0, 80),
-      author: author.slice(0, 100),
-      createdAt: serverTimestamp()
-    });
-    batch.set(fileRef, { html });
-    await withTimeout(batch.commit(), 20000);
+    try {
+      const metaRef = doc(projectsCol);
+      const fileRef = doc(db, "projectFiles", metaRef.id);
+      const batch = writeBatch(db);
+      batch.set(metaRef, {
+        title: title.slice(0, 80),
+        author: author.slice(0, 100),
+        authorCredit: "Akramova Sevinch att",
+        createdAt: serverTimestamp()
+      });
+      batch.set(fileRef, { html });
+      await withTimeout(batch.commit(), 20000);
 
-    store.set("mh_last_project", Date.now());
-    const url = viewUrl(metaRef.id);
-    $("pLink").href = url;
-    $("pLink").textContent = url;
-    resultBox.hidden = false;
-    statusEl.textContent = "Loyihangiz joylandi 🎉";
-    form.reset();
-    authorIn.value = store.get("mh_name", "");
-  } catch (err) {
-    console.error(err);
-    statusEl.textContent = err.message === "timeout"
-      ? "Internet sekin. Kodingiz joyida turibdi, yana urinib ko'ring."
-      : "Joylab bo'lmadi. Kodingiz joyida turibdi, yana urinib ko'ring.";
-  } finally {
-    sendBtn.disabled = false;
-    sendBtn.textContent = "Joylash →";
-  }
-});
+      store.set("mh_last_project", Date.now());
+      const url = viewUrl(metaRef.id);
+      if ($("pLink")) {
+        $("pLink").href = url;
+        $("pLink").textContent = url;
+      }
+      resultBox.hidden = false;
+      statusEl.textContent = "Loyihangiz joylandi 🎉";
+      form.reset();
+      authorIn.value = store.get("mh_name", "");
+    } catch (err) {
+      console.error(err);
+      statusEl.textContent = err.message === "timeout"
+        ? "Internet sekin. Kodingiz joyida turibdi, yana urinib ko'ring."
+        : "Joylab bo'lmadi. Kodingiz joyida turibdi, yana urinib ko'ring.";
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Joylash →";
+    }
+  });
+}
 
-$("pCopy").addEventListener("click", async () => {
-  const url = $("pLink").href;
-  try {
-    await navigator.clipboard.writeText(url);
-    $("pCopy").textContent = "Nusxalandi ✅";
-  } catch {
-    $("pCopy").textContent = "Havolani qo'lda nusxalang";
-  }
-  setTimeout(() => { $("pCopy").textContent = "Nusxalash"; }, 2500);
-});
+if ($("pCopy") && $("pLink")) {
+  $("pCopy").addEventListener("click", async () => {
+    const url = $("pLink").href;
+    try {
+      await navigator.clipboard.writeText(url);
+      $("pCopy").textContent = "Nusxalandi ✅";
+    } catch {
+      $("pCopy").textContent = "Havolani qo'lda nusxalang";
+    }
+    setTimeout(() => { $("pCopy").textContent = "Nusxalash"; }, 2500);
+  });
+}
 
 // ---------- Ommaviy loyihalar ----------
 const grid = $("projectGrid");
@@ -171,6 +182,7 @@ let limitN = PAGE;
 let unsub = null;
 
 function render(docs) {
+  if (!grid) return;
   grid.textContent = "";
   if (!docs.length) {
     grid.appendChild(el("p", "loading", "Hozircha loyihalar yo'q. Birinchi bo'ling! ✨"));
@@ -212,13 +224,14 @@ function render(docs) {
 }
 
 function subscribe() {
+  if (!grid) return;
   if (unsub) unsub();
   const q = query(projectsCol, orderBy("createdAt", "desc"), limit(limitN));
   unsub = onSnapshot(
     q,
     (snap) => {
       render(snap.docs);
-      moreBtn.hidden = snap.size < limitN;
+      if (moreBtn) moreBtn.hidden = snap.size < limitN;
     },
     (err) => {
       console.error(err);
@@ -228,5 +241,7 @@ function subscribe() {
   );
 }
 
-moreBtn.addEventListener("click", () => { limitN += PAGE; subscribe(); });
+if (moreBtn) {
+  moreBtn.addEventListener("click", () => { limitN += PAGE; subscribe(); });
+}
 subscribe();
