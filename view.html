@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loyiha | MyHost.uz</title>
+  <style>
+    * { margin: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: #070b16; color: #eaf0ff; font-family: system-ui, sans-serif; }
+    .bar { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 14px;
+           background: #0d1426; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .bar a { color: #22d3ee; text-decoration: none; font-weight: 700; white-space: nowrap; }
+    .info { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; }
+    .info small { color: #9aa8c7; }
+    iframe { display: block; width: 100%; height: calc(100% - 52px); border: 0; background: #fff; }
+    .msg { padding: 60px 20px; text-align: center; color: #9aa8c7; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html#loyihalar">← MyHost.uz</a>
+    <div class="info" id="info">Yuklanmoqda...</div>
+  </div>
+  <div id="stage"><p class="msg">Loyiha yuklanmoqda...</p></div>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const app = initializeApp({
+    apiKey: "AIzaSyCYaB_PypFU4Y8MYQgKKXZjjHYchqVF2pw",
+    authDomain: "myhost-uz.firebaseapp.com",
+    projectId: "myhost-uz",
+    storageBucket: "myhost-uz.firebasestorage.app",
+    messagingSenderId: "831954267396",
+    appId: "1:831954267396:web:6edcc2145f129b87153451"
+  });
+  const db = getFirestore(app);
+
+  const stage = document.getElementById("stage");
+  const info = document.getElementById("info");
+
+  function fail(text) {
+    stage.textContent = "";
+    const p = document.createElement("p");
+    p.className = "msg";
+    p.textContent = text;
+    stage.appendChild(p);
+    info.textContent = "Topilmadi";
+  }
+
+  const id = new URLSearchParams(location.search).get("id");
+  if (!id) {
+    fail("Havola noto'g'ri.");
+  } else {
+    try {
+      const [meta, file] = await Promise.all([
+        getDoc(doc(db, "projects", id)),
+        getDoc(doc(db, "projectFiles", id))
+      ]);
+      if (!meta.exists() || !file.exists()) {
+        fail("Bunday loyiha topilmadi.");
+      } else {
+        const m = meta.data();
+        document.title = (m.title || "Loyiha") + " | MyHost.uz";
+        info.textContent = "";
+        info.append(m.title || "Loyiha", " ");
+        const s = document.createElement("small");
+        s.textContent = "• muallif: " + (m.author || "Noma'lum");
+        info.appendChild(s);
+
+        const frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-scripts allow-forms allow-popups allow-modals");
+        frame.srcdoc = file.data().html;
+        stage.textContent = "";
+        stage.appendChild(frame);
+      }
+    } catch (err) {
+      console.error(err);
+      fail("Yuklab bo'lmadi. Sahifani yangilang.");
+    }
+  }
+</script>
+</body>
+</html>
