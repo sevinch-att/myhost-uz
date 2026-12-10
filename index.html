@@ -23,6 +23,7 @@
   <nav class="nav" id="nav">
     <a href="#bosh">Bosh sahifa</a>
     <a href="#xizmatlar">Xizmatlar</a>
+    <a href="#joylash">Joylash</a>
     <a href="#loyihalar">Loyihalar</a>
     <a href="#taklif">Talab va takliflar</a>
   </nav>
@@ -35,7 +36,7 @@
   <h1>Saytingizni <span>internetga</span> joylang!</h1>
   <p>O'z loyihangizni yarating, internetga joylang va butun dunyo bilan ulashing. Barchasi bitta platformada!</p>
   <div class="hero-actions">
-    <a href="#xizmatlar" class="primary-btn">Boshlash →</a>
+    <a href="#joylash" class="primary-btn">Boshlash →</a>
     <a href="#taklif" class="ghost-btn">Taklif yozish</a>
   </div>
   <div class="hero-note">Oddiy. Qulay. Zamonaviy.</div>
@@ -72,18 +73,47 @@
   </div>
 </section>
 
+<section class="section" id="joylash">
+  <div class="section-heading">
+    <span class="eyebrow">YANGI LOYIHA</span>
+    <h2>Loyihangizni joylang 🚀</h2>
+    <p>HTML faylingizni tanlang yoki kodni qo'ying. Sizga havola beramiz.</p>
+  </div>
+
+  <form id="projectForm" class="feedback-form project-form" autocomplete="off">
+    <label for="pTitle">Loyiha nomi</label>
+    <input id="pTitle" type="text" maxlength="80" placeholder="Masalan: Mening saytim" required>
+
+    <label for="pAuthor">Ismingiz</label>
+    <input id="pAuthor" type="text" maxlength="100" placeholder="Ismingizni kiriting" required>
+
+    <label for="pFile">HTML fayl tanlang</label>
+    <input id="pFile" type="file" accept=".html,.htm,text/html">
+
+    <p class="or-line">yoki kodni shu yerga qo'ying</p>
+    <textarea id="pCode" rows="8" placeholder="<!DOCTYPE html> ..."></textarea>
+
+    <button type="submit" id="pSend" class="primary-btn">Joylash →</button>
+    <p id="pStatus" class="form-status" aria-live="polite"></p>
+
+    <div id="pResult" class="result-box" hidden>
+      <strong>Tayyor! Havolangiz:</strong>
+      <a id="pLink" href="#" target="_blank" rel="noopener"></a>
+      <button type="button" id="pCopy" class="ghost-btn">Nusxalash</button>
+    </div>
+  </form>
+</section>
+
 <section class="section" id="loyihalar">
   <div class="section-heading">
     <span class="eyebrow">IJODKORLAR UCHUN</span>
     <h2>Ommaviy loyihalar</h2>
     <p>Foydalanuvchilar loyihalari shu yerda ko'rsatiladi.</p>
   </div>
-
-  <div class="empty-projects">
-    <div class="empty-icon">📂</div>
-    <h3>Hozircha loyihalar yo'q</h3>
-    <p>Birinchi loyihalar tez orada shu yerda paydo bo'ladi.</p>
+  <div id="projectGrid" class="project-grid">
+    <p class="loading">Loyihalar yuklanmoqda...</p>
   </div>
+  <button id="pMore" class="ghost-btn load-more" hidden>Yana ko'rsatish ↓</button>
 </section>
 
 <section class="section" id="taklif">
@@ -131,5 +161,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="script.js"></script>
+<script type="module" src="projects.js"></script>
 </body>
 </html>
