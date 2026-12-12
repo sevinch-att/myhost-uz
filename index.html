@@ -44,7 +44,7 @@
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.86rem;
-      background: linear-gradient(135deg, #ff2a85, #ff6b35, #ffb703);
+      background: linear-gradient(135deg, #5b4bff, #2a6bff);
       color: #fff;
       cursor: pointer;
       white-space: nowrap;
@@ -77,7 +77,7 @@
       overflow-y: auto;
       background: #0d1324;
       color: #f5f7fc;
-      border: 1px solid rgba(255, 183, 3, 0.35);
+      border: 1px solid rgba(110, 120, 255, 0.4);
       border-radius: 22px;
       padding: 22px 18px 24px;
       position: relative;
@@ -107,20 +107,22 @@
       clear: both;
     }
     .cv-modal-avatar-ring {
-      width: 112px;
-      height: 112px;
+      width: 128px;
+      height: 128px;
       border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #ff2a85, #ff6b35, #ffb703);
+      padding: 3px;
+      background: linear-gradient(135deg, #7c4dff, #2979ff);
+      box-shadow: 0 0 24px rgba(101, 78, 255, 0.45);
     }
     .cv-modal-avatar-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #141b33;
+      background: #141236;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
     .cv-modal-name {
       font-size: 1.25rem;
@@ -145,8 +147,8 @@
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
-      background: rgba(255, 183, 3, 0.12);
-      border: 1px solid rgba(255, 183, 3, 0.35);
+      background: rgba(91, 75, 255, 0.16);
+      border: 1px solid rgba(124, 77, 255, 0.42);
     }
     .cv-modal-block {
       background: rgba(255, 255, 255, 0.04);
@@ -161,7 +163,7 @@
     }
     .cv-modal-edu {
       padding-left: 12px;
-      border-left: 3px solid #ff6b35;
+      border-left: 3px solid #5b4bff;
       margin-bottom: 12px;
     }
     .cv-modal-edu:last-child {
@@ -188,7 +190,7 @@
       justify-content: space-between;
       gap: 10px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 107, 53, 0.25);
+      border: 1px solid rgba(124, 77, 255, 0.3);
       border-radius: 12px;
       padding: 10px 12px;
     }
@@ -206,7 +208,7 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.82rem;
-      background: linear-gradient(135deg, #ff2a85, #ff6b35);
+      background: linear-gradient(135deg, #5b4bff, #2979ff);
       color: #fff;
       white-space: nowrap;
     }
@@ -254,7 +256,7 @@
     <a href="#joylash" class="primary-btn">Boshlash →</a>
     <a href="#taklif" class="ghost-btn">Taklif yozish</a>
   </div>
-  <div class="hero-note">Oddiy. Qulay. O'rganish jarayonida. • Muallif: Akramova Sevinch ATT</div>
+  <div class="hero-note">Oddiy. Qulay. O'rganish jarayonida.</div>
 </section>
 
 <section class="section" id="xizmatlar">
@@ -381,15 +383,42 @@
     <div class="cv-modal-hero">
       <div class="cv-modal-avatar-ring">
         <div class="cv-modal-avatar-inner">
-          <svg width="82" height="82" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="56" fill="#ff2a85" fill-opacity="0.2"/>
-            <path d="M35 55C35 37 46 26 60 26C74 26 85 37 85 55V74C85 78 81 81 77 81H43C39 81 35 78 35 74V55Z" fill="#ffd6e7"/>
-            <circle cx="60" cy="54" r="18" fill="#ffe5dc"/>
-            <path d="M42 50C44 37 52 33 60 33C68 33 76 37 78 50C73 45 67 43 60 43C53 43 47 45 42 50Z" fill="#ff2a85"/>
-            <circle cx="53" cy="54" r="2.2" fill="#1f1726"/>
-            <circle cx="67" cy="54" r="2.2" fill="#1f1726"/>
-            <path d="M55 62C57.5 64.5 62.5 64.5 65 62" stroke="#ff2a85" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M32 98C35 83 46 77 60 77C74 77 85 83 88 98" fill="#ff6b35"/>
+          <!-- Tashlangan rasmdagi uslub va ranglar asosida avatar[span_1](start_span)[span_1](end_span) -->
+          <svg width="122" height="122" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="58" fill="#17123a"/>
+            <circle cx="60" cy="60" r="54" stroke="#7c4dff" stroke-width="2.5"/>
+            <!-- Bitiruv qalpoqchasi[span_2](start_span)[span_2](end_span) -->
+            <path d="M18 28L32 21L46 28L32 35L18 28Z" fill="#ffffff"/>
+            <path d="M23 31V37C23 39 27 41 32 41C37 41 41 39 41 37V31" stroke="#ffffff" stroke-width="2"/>
+            <path d="M45 29V39" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <!-- Yurakcha[span_3](start_span)[span_3](end_span) -->
+            <path d="M92 43C92 40 95 38 97.5 40.5C100 38 103 40 103 43C103 46.5 97.5 50 97.5 50C97.5 50 92 46.5 92 43Z" stroke="#ffffff" stroke-width="2" fill="none"/>
+            <!-- Hijob va kostyum[span_4](start_span)[span_4](end_span) -->
+            <path d="M24 88C25 65 36 52 54 48L72 52C82 58 88 70 90 88L24 88Z" fill="#0d1636"/>
+            <path d="M22 104C25 84 38 76 58 76C76 76 88 83 92 104" fill="#090d1a"/>
+            <path d="M44 77L56 96L50 104H36L44 77Z" fill="#0d1636"/>
+            <path d="M70 77L60 96L66 104H82L70 77Z" fill="#0d1636"/>
+            <!-- Yuz[span_5](start_span)[span_5](end_span) -->
+            <ellipse cx="58" cy="54" rx="16" ry="19" fill="#f7cbb8"/>
+            <!-- Hijob old qismi[span_6](start_span)[span_6](end_span) -->
+            <path d="M40 53C40 37 48 31 60 31C71 31 76 38 75 52C71 43 65 40 56 41C48 42 43 46 40 53Z" fill="#0d1636"/>
+            <path d="M41 51C42 63 47 71 53 74L44 76C39 69 39 60 41 51Z" fill="#13204d"/>
+            <!-- Qosh va ko'zlar[span_7](start_span)[span_7](end_span) -->
+            <path d="M49 48C51 46.5 54 46.5 56 48" stroke="#181226" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M62 48C64.5 46.5 67.5 46.5 70 48" stroke="#181226" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="53" cy="52" r="2.4" fill="#181226"/>
+            <circle cx="66" cy="52" r="2.4" fill="#181226"/>
+            <circle cx="53.7" cy="51.2" r="0.8" fill="#ffffff"/>
+            <circle cx="66.7" cy="51.2" r="0.8" fill="#ffffff"/>
+            <!-- Tabassum[span_8](start_span)[span_8](end_span) -->
+            <path d="M54 62C57 65 62 65 65 61.5" stroke="#c96b5b" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Qo'l va oq yeng manjeti[span_9](start_span)[span_9](end_span) -->
+            <path d="M45 73C44 67 48 64 52 66C55 68 54 74 52 79L45 73Z" fill="#f7cbb8"/>
+            <rect x="46" y="77" width="11" height="6" rx="1.5" transform="rotate(16 46 77)" fill="#ffffff"/>
+            <!-- Noutbuk[span_10](start_span)[span_10](end_span) -->
+            <polygon points="68,78 106,78 106,102 68,102" fill="#c7d0e0"/>
+            <polygon points="68,78 76,72 112,72 106,78" fill="#e2e8f2"/>
+            <rect x="64" y="101" width="46" height="4" rx="2" fill="#8f9bb3"/>
           </svg>
         </div>
       </div>
@@ -446,7 +475,7 @@
     </div>
 
     <div class="cv-modal-contact">
-      <a href="mailto:akramovasevinch99@gmail.com" id="cvModalEmail" style="color: #ffd166; text-decoration: none; font-weight: 600;">
+      <a href="mailto:akramovasevinch99@gmail.com" id="cvModalEmail" style="color: #9bb5ff; text-decoration: none; font-weight: 600;">
         akramovasevinch99@gmail.com
       </a>
       <button type="button" class="ghost-btn" id="cvModalCopyBtn" style="padding: 6px 12px; font-size: 0.82rem;">
