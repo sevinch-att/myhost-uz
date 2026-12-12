@@ -4,12 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b16">
-  <meta name="description" content="Lumiseva — o'zbekcha hosting platformasi va Akramova Sevinchbonu (ATT) shaxsiy CV portfoliosi.">
-  <meta name="keywords" content="Lumiseva, Akramova Sevinchbonu, ATT, Andijon davlat universiteti, hosting, CV, portfolio">
-  <meta name="author" content="Akramova Sevinchbonu">
-  <title>Lumiseva | Akramova Sevinchbonu att</title>
+  <meta name="description" content="Lumiseva — o'zbekcha hosting platformasi va Akramova Sevinch ATT shaxsiy CV portfoliosi.">
+  <meta name="keywords" content="Lumiseva, Akramova Sevinch ATT, Andijon davlat universiteti, hosting, CV, portfolio">
+  <meta name="author" content="Akramova Sevinch ATT">
+  <title>Lumiseva | Akramova Sevinch ATT</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    /* Header muallif bloki va CV tugmasini yonma-yon / uzoqlashtirib joylashtirish */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .author-cv-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex: 1;
+      max-width: 480px;
+    }
+    .cv-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, #ff2a85, #ff6b35, #ffb703);
+      color: #fff;
+      white-space: nowrap;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .cv-open-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
     /* CV bo'limi uchun qo'shimcha uslublar (eski style.css bilan birga ishlaydi) */
     .cv-card {
       background: rgba(255, 255, 255, 0.04);
@@ -134,9 +169,12 @@
 <header class="header">
   <a href="#bosh" class="brand">☁ Lumiseva<span class="blue">.uz</span></a>
 
-  <div class="author">
-    <span class="author-label">Asoschi va loyiha muallifi</span>
-    <span class="author-name">Akramova Sevinchbonu att</span>
+  <div class="author-cv-inline">
+    <div class="author">
+      <span class="author-label">Asoschi va loyiha muallifi</span>
+      <span class="author-name">Akramova Sevinch ATT</span>
+    </div>
+    <a href="#cv" class="cv-open-link">CV ni ochish</a>
   </div>
 
   <button class="menu-toggle" id="menuToggle" aria-label="Menyu">☰</button>
@@ -156,13 +194,13 @@
 <section class="hero" id="bosh">
   <div class="hero-badge">🇺🇿 O'zbekistonning o'zbekcha hosting platformasi • Lumiseva</div>
   <h1>Saytingizni <span>internetga</span> joylang!</h1>
-  <p>O'z loyihangizni yarating, internetga joylang va butun dunyo bilan ulashing. Barchasi bitta platformada!</p>
+  <p>O'qiyapman, o'rganyapman va o'rganganlarim asosida oddiy veb-ishlar yaratyapman.</p>
   <div class="hero-actions">
     <a href="#joylash" class="primary-btn">Boshlash →</a>
     <a href="#cv" class="ghost-btn">CV ko‘rish</a>
     <a href="#taklif" class="ghost-btn">Taklif yozish</a>
   </div>
-  <div class="hero-note">Oddiy. Qulay. Zamonaviy. • Muallif: Akramova Sevinchbonu (ATT)</div>
+  <div class="hero-note">Oddiy. Qulay. O'rganish jarayonida. • Muallif: Akramova Sevinch ATT</div>
 </section>
 
 <section class="section" id="xizmatlar">
@@ -242,14 +280,14 @@
 <!-- SHAXSIY CV BO'LIMI -->
 <section class="section" id="cv">
   <div class="section-heading">
-    <span class="eyebrow">SHAXSIY VIZITKA & PORTFOLIO</span>
-    <h2>Akramova Sevinchbonu — CV</h2>
-    <p>Loyiha asoschisi haqida qisqacha ma'lumot va yaratilgan ishlar havolalari.</p>
+    <span class="eyebrow">SHAXSIY VIZITKA &amp; PORTFOLIO</span>
+    <h2>Akramova Sevinch ATT — CV</h2>
+    <p>O'qiyapman, o'rganyapman va o'rganganlarim asosida oddiy veb-ishlar yaratyapman.</p>
   </div>
 
   <div class="cv-card">
     <div class="cv-top">
-      <div class="cv-avatar-ring" title="Akramova Sevinchbonu Avatar">
+      <div class="cv-avatar-ring" title="Akramova Sevinch ATT Avatar">
         <div class="cv-avatar-inner">
           <svg width="88" height="88" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="60" cy="60" r="56" fill="url(#cvGrad)" fill-opacity="0.22"/>
@@ -274,14 +312,14 @@
       </div>
 
       <div style="flex: 1; min-width: 240px;">
-        <h3>Akramova Sevinchbonu</h3>
+        <h3>Akramova Sevinch ATT</h3>
         <p>
-          Zamonaviy veb-texnologiyalar va yangicha integratsiyalar asosida foydali veb-saytlar hamda interaktiv veb-dasturlar yaratish bilan shug‘ullanaman. Har bir loyihamni foydalanuvchilar uchun qulay, mobil qurilmalarga mos va bugungi zamon talablari darajasida mukammal bo‘lishiga intilaman.
+          O'qiyapman, o'rganyapman va o'rganganlarim asosida oddiy veb-ishlar yaratyapman.
         </p>
         <div class="cv-meta-chips">
           <span class="cv-chip">🎓 ADU • ATT 2-bosqich</span>
           <span class="cv-chip">✨ Lumiseva asoschisi</span>
-          <span class="cv-chip">💻 Veb-sayt va veb-dasturlar</span>
+          <span class="cv-chip">🏅 Texnikum • Ko'k diplom (5 a'lo)</span>
         </div>
       </div>
     </div>
@@ -291,11 +329,11 @@
         <h3>🎓 Ta'lim</h3>
         <div class="cv-edu-item">
           <strong>Andijon davlat universiteti (ADU)</strong>
-          <p>Sun'iy intellekt texnologiyalari fakulteti, Axborot tizimlari va texnologiyalari (ATT) yo‘nalishi, 2-bosqich talabasi.</p>
+          <p>Sun'iy intellekt texnologiyalari fakulteti, Axborot tizimlari va texnologiyalari (ATT) yo'nalishi, 2-bosqich talabasi.</p>
         </div>
         <div class="cv-edu-item">
-          <strong>Texnikum</strong>
-          <p>Universitetdan avval texnikumni muvaffaqiyatli bitirib, amaliy va texnik bilimlar bo‘yicha mustahkam asos yaratganman.</p>
+          <strong>Andijon media ta'lim texnikumi</strong>
+          <p>2 yil o'qiganman, ko'k diplom bilan 5 (a'lo) baholarga muvaffaqiyatli bitirganman.</p>
         </div>
       </div>
 
@@ -335,17 +373,18 @@
       <div class="cv-work-card">
         <div>
           <strong>3-Ish: Qiziqarli O'yin</strong>
-          <p>Foydalanuvchilar uchun yaratilgan interaktiv va qiziqarli veb-o‘yin.</p>
+          <p>Foydalanuvchilar uchun yaratilgan interaktiv va qiziqarli veb-o'yin.</p>
         </div>
         <a href="https://qiziqarli-oyin-qo7r.netlify.app/" target="_blank" rel="noopener" class="primary-btn">Ochish →</a>
       </div>
     </div>
 
     <div class="cv-contact-row">
-      <span><strong>Aloqa (Email):</strong></span>
+      <span><strong>Aloqa (Gmail):</strong></span>
       <div class="cv-email-box">
-        <span id="cvEmailText">akramovasevinchbonu@gmail.com</span>
-        <button type="button" id="cvCopyEmail" class="ghost-btn">Emailni nusxalash</button>
+        <a href="mailto:akramovasevinch99@gmail.com" id="cvEmailText" style="color: #ffd166; text-decoration: none; font-weight: 600;">akramovasevinch99@gmail.com</a>
+        <a href="mailto:akramovasevinch99@gmail.com" class="primary-btn">Xat yozish →</a>
+        <button type="button" id="cvCopyEmail" class="ghost-btn">Gmailni nusxalash</button>
       </div>
     </div>
   </div>
@@ -388,8 +427,8 @@
 
 <footer class="footer">
   <div class="footer-logo">Lumiseva</div>
-  <p>O'zbekiston dasturchilari uchun! • <a href="#cv">CV sahifasi</a></p>
-  <p class="footer-author">Loyiha muallifi: Akramova Sevinchbonu att</p>
+  <p>O'qiyapman, o'rganyapman va o'rganganlarim asosida oddiy veb-ishlar yaratyapman. • <a href="#cv">CV sahifasi</a></p>
+  <p class="footer-author">Loyiha muallifi: Akramova Sevinch ATT</p>
   <p class="copyright">© 2026 Lumiseva. Barcha huquqlar himoyalangan.</p>
 </footer>
 
@@ -402,7 +441,7 @@
     navigator.clipboard?.writeText(email).then(() => {
       const toast = document.getElementById("toast");
       if (toast) {
-        toast.textContent = "Email nusxalandi: " + email;
+        toast.textContent = "Gmail nusxalandi: " + email;
         toast.classList.add("show");
         setTimeout(() => toast.classList.remove("show"), 2500);
       }
